@@ -9,11 +9,15 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Organization extends Model
 {
     protected $fillable = [
+        'user_id',
         'nama',
+        'jenis',
         'alamat',
         'telepon',
         'email',
-        'id_user',
+        'status',
+        'approved_at',
+        'approved_by',
     ];
 
     public function users(): HasMany
@@ -23,6 +27,26 @@ class Organization extends Model
 
     public function creator(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'id_user');
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function approvedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'approved_by');
+    }
+
+    public function lokasiDonor(): HasMany
+    {
+        return $this->hasMany(LokasiDonor::class);
+    }
+
+    public function stokDarah(): HasMany
+    {
+        return $this->hasMany(StokDarah::class);
+    }
+
+    public function permintaanDarurat(): HasMany
+    {
+        return $this->hasMany(PermintaanDarurat::class);
     }
 }

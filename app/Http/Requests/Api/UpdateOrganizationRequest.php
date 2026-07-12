@@ -15,10 +15,11 @@ class UpdateOrganizationRequest extends FormRequest
     {
         return [
             'nama' => ['required', 'string', 'max:255'],
+            'jenis' => ['nullable', 'string', 'max:100'],
             'alamat' => ['nullable', 'string'],
             'telepon' => ['nullable', 'string', 'max:20'],
             'email' => ['nullable', 'email', 'max:255'],
-            'id_user' => ['nullable', 'integer', 'exists:users,id'],
+            'user_id' => ['nullable', 'integer', 'exists:users,id'],
         ];
     }
 }

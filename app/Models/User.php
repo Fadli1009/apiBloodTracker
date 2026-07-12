@@ -40,7 +40,6 @@ class User extends Authenticatable implements JWTSubject
         'email',
         'password',
         'role_id',
-        'organization_id',
     ];
 
     /**
@@ -66,18 +65,18 @@ class User extends Authenticatable implements JWTSubject
         ];
     }
 
-    public function organization(): BelongsTo
-    {
-        return $this->belongsTo(Organization::class);
-    }
-
     public function role(): BelongsTo
     {
         return $this->belongsTo(Role::class);
     }
 
-    public function createdOrganizations(): HasMany
+    public function organizations(): HasMany
     {
-        return $this->hasMany(Organization::class, 'id_user');
+        return $this->hasMany(Organization::class, 'user_id');
+    }
+
+    public function notifikasis(): HasMany
+    {
+        return $this->hasMany(Notifikasi::class);
     }
 }

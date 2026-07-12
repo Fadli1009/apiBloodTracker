@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class LokasiDonor extends Model
@@ -13,6 +14,7 @@ class LokasiDonor extends Model
     protected $table = 'lokasi_donor';
 
     protected $fillable = [
+        'organization_id',
         'nama',
         'alamat',
         'kota',
@@ -28,6 +30,11 @@ class LokasiDonor extends Model
             'latitude' => 'decimal:8',
             'longitude' => 'decimal:8',
         ];
+    }
+
+    public function organization(): BelongsTo
+    {
+        return $this->belongsTo(Organization::class);
     }
 
     public function permintaanDarurat(): HasMany

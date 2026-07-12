@@ -25,7 +25,7 @@ class AuthController extends Controller
                 return response()->json(['error' => 'Unauthorized'], 401);
             }
 
-            $user = auth('api')->user()->load('role', 'createdOrganizations');
+            $user = auth('api')->user()->load('role', 'organizations');
 
             return response()->json([
                 'message' => 'Login successful',
@@ -67,6 +67,11 @@ class AuthController extends Controller
                 'email' => 'required|email|unique:users,email',
                 'password' => 'required|string|min:6|confirmed',
                 'role_id' => 'nullable|integer|exists:roles,id',
+                'nama_organisasi' => 'required_if:role_id,4|string|max:255',
+                'alamat_organisasi' => 'required_if:role_id,4|string|max:255',
+                'telepon_organisasi' => 'required_if:role_id,4|string|max:20',
+                'email_organisasi' => 'required_if:role_id,4|email|unique:organizations,email',
+                'jenis_organisasi' => 'nullable|string|max:255',
             ]);
 
             $id_role = intval($request->role_id);
@@ -79,18 +84,20 @@ class AuthController extends Controller
 
             if ($user->role_id === 4) {
                 Organization::create([
-                    'id_user' => $user->id,
+                    'user_id' => $user->id,
                     'nama' => $request->nama_organisasi,
                     'alamat' => $request->alamat_organisasi,
                     'telepon' => $request->telepon_organisasi,
                     'email' => $request->email_organisasi,
+                    'status' => 'pending',
+                    'jenis' => $request->jenis_organisasi ?? null,
                 ]);
             }
 
             $token = auth('api')->login($user);
             DB::commit();
             $user->load('role');
-            // dd($user->role);
+
             return response()->json([
                 'message' => 'Registration successful',
                 'token' => $token,
@@ -98,6 +105,7 @@ class AuthController extends Controller
             ]);
         } catch (\Exception $e) {
             DB::rollBack();
+
             return response()->json(['error' => 'Registration failed', 'message' => $e->getMessage()], 500);
         }
 

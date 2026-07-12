@@ -13,10 +13,16 @@ class StokDarah extends Model
     protected $table = 'stok_darah';
 
     protected $fillable = [
+        'organization_id',
         'golongan_darah_kode',
         'lokasi_id',
         'jumlah',
     ];
+
+    public function organization(): BelongsTo
+    {
+        return $this->belongsTo(Organization::class);
+    }
 
     public function golonganDarah(): BelongsTo
     {

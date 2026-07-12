@@ -14,6 +14,7 @@ class PermintaanDarurat extends Model
     protected $table = 'permintaan_darurat';
 
     protected $fillable = [
+        'organization_id',
         'dibuat_oleh',
         'golongan_darah',
         'lokasi_id',
@@ -28,6 +29,11 @@ class PermintaanDarurat extends Model
             'batas_waktu' => 'datetime',
             'jumlah_dibutuhkan' => 'integer',
         ];
+    }
+
+    public function organization(): BelongsTo
+    {
+        return $this->belongsTo(Organization::class);
     }
 
     public function dibuatOleh(): BelongsTo

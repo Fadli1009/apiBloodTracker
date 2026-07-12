@@ -30,10 +30,10 @@ Route::middleware('auth:api')->group(function () {
         Route::post('validasi-log', [ValidasiLogController::class, 'store']);
     });
 
+    Route::apiResource('lokasi-donor', LokasiDonorController::class);
     Route::middleware('role:admin_master')->group(function () {
         Route::apiResource('organisasi', OrganizationController::class);
         Route::apiResource('golongan-darah', GolonganDarahController::class);
-        Route::apiResource('lokasi-donor', LokasiDonorController::class);
         Route::apiResource('stok-darah', StokDarahController::class);
         Route::get('validasi-log', [ValidasiLogController::class, 'index']);
         Route::get('validasi-log/{validasi_log}', [ValidasiLogController::class, 'show']);

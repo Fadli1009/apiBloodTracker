@@ -25,7 +25,7 @@ class OrganizationController extends Controller
     {
         $organization = Organization::create([
             ...$request->validated(),
-            'id_user' => $request->id_user ?? auth('api')->id(),
+            'user_id' => $request->user_id ?? auth('api')->id(),
         ]);
 
         return response()->json([

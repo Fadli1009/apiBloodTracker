@@ -11,6 +11,7 @@ class PermintaanDaruratResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'organization_id' => $this->organization_id,
             'dibuat_oleh' => $this->dibuat_oleh,
             'golongan_darah' => $this->golongan_darah,
             'lokasi_id' => $this->lokasi_id,

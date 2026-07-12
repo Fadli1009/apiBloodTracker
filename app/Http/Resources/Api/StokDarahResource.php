@@ -11,6 +11,7 @@ class StokDarahResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'organization_id' => $this->organization_id,
             'golongan_darah_kode' => $this->golongan_darah_kode,
             'lokasi_id' => $this->lokasi_id,
             'jumlah' => $this->jumlah,

@@ -11,6 +11,7 @@ class LokasiDonorResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'organization_id' => $this->organization_id,
             'nama' => $this->nama,
             'alamat' => $this->alamat,
             'kota' => $this->kota,
