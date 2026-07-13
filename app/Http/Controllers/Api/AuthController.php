@@ -51,11 +51,18 @@ class AuthController extends Controller
 
     public function me(): JsonResponse
     {
-        if (! auth('api')->check()) {
-            return response()->json(['error' => 'Unauthorized'], 401);
+        try {
+            // dd(auth('api')->user());
+            if (! auth('api')->check()) {
+                return response()->json(['error' => 'Unauthorized'], 401);
+            }
+            $user = auth('api')->user()->load(['role', 'organizations']);
+
+            return response()->json(new UserResource($user));
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Failed to retrieve user', 'message' => $e->getMessage()], 500);
         }
 
-        return response()->json(new UserResource(auth('api')->user()));
     }
 
     public function register(Request $request): JsonResponse

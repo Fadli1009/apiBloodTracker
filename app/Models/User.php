@@ -70,9 +70,9 @@ class User extends Authenticatable implements JWTSubject
         return $this->belongsTo(Role::class);
     }
 
-    public function organizations(): HasMany
+    public function organizations()
     {
-        return $this->hasMany(Organization::class, 'user_id');
+        return $this->hasOne(Organization::class);
     }
 
     public function notifikasis(): HasMany

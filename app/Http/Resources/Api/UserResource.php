@@ -17,6 +17,13 @@ class UserResource extends JsonResource
             'role_id' => $this->role_id,
             'role' => $this->relationLoaded('role') ? $this->role?->nama : null,
             'relation_loaded' => $this->relationLoaded('role'),
+            'organisasi'=> $this->organizations ? [
+                'id' => $this->organizations->id,
+                'nama' => $this->organizations->nama,
+                'alamat' => $this->organizations->alamat,
+                'no_telp' => $this->organizations->telepon,
+                'status' => $this->organizations->status,
+            ] : null,
         ];
     }
 }
