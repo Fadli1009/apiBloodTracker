@@ -13,11 +13,11 @@ class OrganizationController extends Controller
 {
     public function index(): JsonResponse
     {
-        $data = Organization::with('creator')->withCount('users')->get();
+        $data = Organization::all();
 
         return response()->json([
             'success' => true,
-            'data' => OrganizationResource::collection($data),
+            'data' => $data,
         ]);
     }
 

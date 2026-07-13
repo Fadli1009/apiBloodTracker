@@ -25,7 +25,7 @@ class AuthController extends Controller
                 return response()->json(['error' => 'Unauthorized'], 401);
             }
 
-            $user = auth('api')->user()->load('role', 'organizations');
+            $user = auth('api')->user()->load(['role', 'organizations']);
 
             return response()->json([
                 'message' => 'Login successful',
@@ -117,4 +117,5 @@ class AuthController extends Controller
         }
 
     }
+
 }
