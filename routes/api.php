@@ -38,5 +38,6 @@ Route::middleware('auth:api')->group(function () {
         Route::get('validasi-log', [ValidasiLogController::class, 'index']);
         Route::get('validasi-log/{validasi_log}', [ValidasiLogController::class, 'show']);
         Route::put('users/{id}/role', [UserRoleController::class, 'update']);
+        Route::put('update-status-organisasi/{id}', [OrganizationController::class, 'updateStatus']);
     });
 });
