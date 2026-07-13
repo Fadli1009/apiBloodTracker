@@ -14,7 +14,7 @@ class UpdatePermintaanDaruratRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'status' => ['required', 'string', 'in:menunggu,terpenuhi,kedaluwarsa'],
+            'status' => ['required', 'string', 'in:stabil,menengah,mendesak'],
         ];
     }
 }

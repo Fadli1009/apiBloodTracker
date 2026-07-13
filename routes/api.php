@@ -31,10 +31,13 @@ Route::middleware('auth:api')->group(function () {
     });
 
     Route::apiResource('lokasi-donor', LokasiDonorController::class);
+    Route::apiResource('golongan-darah', GolonganDarahController::class)->only(['index', 'show']);
+    Route::apiResource('stok-darah', StokDarahController::class)->only(['index', 'show']);
+    Route::get('stok-darah/organization/{organizationId}', [StokDarahController::class, 'showStockByOrganization']);
     Route::middleware('role:admin_master')->group(function () {
         Route::apiResource('organisasi', OrganizationController::class);
-        Route::apiResource('golongan-darah', GolonganDarahController::class);
-        Route::apiResource('stok-darah', StokDarahController::class);
+        Route::apiResource('golongan-darah', GolonganDarahController::class)->only(['store', 'update', 'destroy']);
+        Route::apiResource('stok-darah', StokDarahController::class)->only(['store', 'update', 'destroy']);
         Route::get('validasi-log', [ValidasiLogController::class, 'index']);
         Route::get('validasi-log/{validasi_log}', [ValidasiLogController::class, 'show']);
         Route::put('users/{id}/role', [UserRoleController::class, 'update']);

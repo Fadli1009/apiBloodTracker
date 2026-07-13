@@ -8,6 +8,7 @@ use App\Http\Requests\Api\UpdateGolonganDarahRequest;
 use App\Http\Resources\Api\GolonganDarahResource;
 use App\Models\GolonganDarah;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
 
 class GolonganDarahController extends Controller
 {
@@ -33,13 +34,26 @@ class GolonganDarahController extends Controller
 
     public function store(StoreGolonganDarahRequest $request): JsonResponse
     {
-        $golonganDarah = GolonganDarah::create($request->validated());
+        DB::beginTransaction();
+        try {
+            $golonganDarah = GolonganDarah::create($request->validated());
+            DB::commit();
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Golongan darah berhasil ditambahkan.',
-            'data' => new GolonganDarahResource($golonganDarah),
-        ], 201);
+            return response()->json([
+                'success' => true,
+                'message' => 'Golongan darah berhasil ditambahkan.',
+                'data' => new GolonganDarahResource($golonganDarah),
+            ], 201);
+        } catch (\Throwable $th) {
+            DB::rollBack();
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Terjadi kesalahan saat menambahkan golongan darah.',
+                'error' => $th->getMessage(),
+            ], 500);
+        }
+
     }
 
     public function update(UpdateGolonganDarahRequest $request, string $kode): JsonResponse

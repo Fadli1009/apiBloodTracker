@@ -21,6 +21,10 @@ class PermintaanDarurat extends Model
         'jumlah_dibutuhkan',
         'batas_waktu',
         'status',
+        'judul',
+        'tujuan',
+        'kontak',
+        'deskripsi',
     ];
 
     protected function casts(): array
@@ -33,7 +37,7 @@ class PermintaanDarurat extends Model
 
     public function organization(): BelongsTo
     {
-        return $this->belongsTo(Organization::class);
+        return $this->belongsTo(Organization::class, 'organization_id');
     }
 
     public function dibuatOleh(): BelongsTo

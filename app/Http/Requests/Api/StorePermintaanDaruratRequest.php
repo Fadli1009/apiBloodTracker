@@ -19,7 +19,11 @@ class StorePermintaanDaruratRequest extends FormRequest
             'lokasi_id' => ['nullable', 'integer', 'exists:lokasi_donor,id'],
             'jumlah_dibutuhkan' => ['required', 'integer', 'min:1'],
             'batas_waktu' => ['required', 'date'],
-            'status' => ['sometimes', 'string', 'in:menunggu,terpenuhi,kedaluwarsa'],
+            'status' => ['sometimes', 'string', 'in:stabil,menengah,mendesak'],
+            'judul' => ['required', 'string', 'max:255'],
+            'tujuan' => ['nullable', 'string'],
+            'kontak' => ['required', 'string', 'max:255'],
+            'deskripsi' => ['nullable', 'string'],
         ];
     }
 }

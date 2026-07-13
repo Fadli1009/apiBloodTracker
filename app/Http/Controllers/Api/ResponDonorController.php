@@ -31,9 +31,19 @@ class ResponDonorController extends Controller
         ]);
     }
 
+    /**
+     * Menyimpan respon donor baru.
+     *
+     * statusnya itu tipe string : 'bersedia', 'batal', 'selesai'.
+     */
     public function store(StoreResponDonorRequest $request): JsonResponse
     {
-        $respon = ResponDonor::create($request->validated());
+        $data = $request->validate([
+            'permintaan_id' => 'required|exists:permintaan_darurat,id',
+            'pendonor_id' => 'required|exists:users,id',
+            'status' => 'required|string|in:bersedia,batal,selesai',
+        ]);
+        $respon = ResponDonor::create($data);
 
         return response()->json([
             'success' => true,
@@ -42,6 +52,11 @@ class ResponDonorController extends Controller
         ], 201);
     }
 
+    /**
+     * Mengupdate respon donor yang ada.
+     *
+     * statusnya itu tipe string : 'bersedia', 'batal', 'selesai'.
+     */
     public function update(UpdateResponDonorRequest $request, int $id): JsonResponse
     {
         $respon = ResponDonor::findOrFail($id);

@@ -30,6 +30,11 @@ class RiwayatDonorController extends Controller
         ]);
     }
 
+    /**
+     * Store riwayat donor baru.
+     * 
+     * status_validasi itu tipe string : 'menunggu', 'valid', 'tidak_valid', 'dihapus'.
+     */
     public function store(StoreRiwayatDonorRequest $request): JsonResponse
     {
         $riwayat = RiwayatDonor::create($request->validated());
