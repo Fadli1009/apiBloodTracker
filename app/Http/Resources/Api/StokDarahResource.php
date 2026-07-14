@@ -17,6 +17,7 @@ class StokDarahResource extends JsonResource
             'jumlah' => $this->jumlah,
             'golongan_darah' => new GolonganDarahResource($this->whenLoaded('golonganDarah')),
             'lokasi_donor' => new LokasiDonorResource($this->whenLoaded('lokasiDonor')),
+            'organization' => new OrganizationResource($this->whenLoaded('organization')),
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];

@@ -32,8 +32,8 @@ Route::middleware('auth:api')->group(function () {
 
     Route::apiResource('lokasi-donor', LokasiDonorController::class);
     Route::apiResource('golongan-darah', GolonganDarahController::class)->only(['index', 'show']);
+    Route::get('stok-darah/organization/{organizationId?}', [StokDarahController::class, 'showStockByOrganization']);
     Route::apiResource('stok-darah', StokDarahController::class)->only(['index', 'show']);
-    Route::get('stok-darah/organization/{organizationId}', [StokDarahController::class, 'showStockByOrganization']);
     Route::middleware('role:admin_master')->group(function () {
         Route::apiResource('organisasi', OrganizationController::class);
         Route::apiResource('golongan-darah', GolonganDarahController::class)->only(['store', 'update', 'destroy']);

@@ -6,25 +6,23 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\StoreStokDarahRequest;
 use App\Http\Requests\Api\UpdateStokDarahRequest;
 use App\Http\Resources\Api\StokDarahResource;
+use App\Http\Resources\StokDarahCollection;
 use App\Models\StokDarah;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 
 class StokDarahController extends Controller
 {
-    public function index(): JsonResponse
+    public function index()
     {
-        $data = StokDarah::with(['golonganDarah', 'lokasiDonor'])->get();
+        $data = StokDarah::with(['golonganDarah', 'lokasiDonor', 'organization'])->paginate(10);
 
-        return response()->json([
-            'success' => true,
-            'data' => StokDarahResource::collection($data),
-        ]);
+        return new StokDarahCollection($data);
     }
 
     public function show(int $id): JsonResponse
     {
-        $stokDarah = StokDarah::with(['golonganDarah', 'lokasiDonor'])->findOrFail($id);
+        $stokDarah = StokDarah::with(['golonganDarah', 'lokasiDonor', 'organization'])->findOrFail($id);
 
         return response()->json([
             'success' => true,
@@ -88,15 +86,17 @@ class StokDarahController extends Controller
         ]);
     }
 
-    public function showStockByOrganization(int $organizationId): JsonResponse
+    public function showStockByOrganization(?int $organizationId = null): JsonResponse
     {
-        $stokDarah = StokDarah::with(['golonganDarah', 'lokasiDonor'])
-            ->where('organization_id', $organizationId)
-            ->get();
+        $query = StokDarah::with(['golonganDarah', 'lokasiDonor', 'organization']);
+
+        if ($organizationId !== null) {
+            $query->where('organization_id', $organizationId);
+        }
 
         return response()->json([
             'success' => true,
-            'data' => StokDarahResource::collection($stokDarah),
+            'data' => StokDarahResource::collection($query->get()),
         ]);
     }
 }
